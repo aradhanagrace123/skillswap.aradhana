@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="explore-page">
+
+    <div class="explore-header">
+        <p>SKILLSWAP COMMUNITY</p>
+        <h1>{{ page_title or "Explore Skills" }}</h1>
+        <span>Discover skills. Connect with students. Grow together.</span>
+    </div>
+
+    <div class="skill-navigation">
+        <a href="{{ url_for('explore') }}" class="nav-btn">All Skills</a>
+        <a href="{{ url_for('learn') }}" class="nav-btn">Learn Skills</a>
+        <a href="{{ url_for('teach') }}" class="nav-btn">Teach Skills</a>
+    </div>
+
+    <form action="{{ request.path }}" method="GET" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search Python, English, Drawing..."
+            value="{{ search_query or '' }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="skills-grid">
+
+        {% for skill in skills %}
+
+        <div class="skill-card">
+
+            <span class="skill-type">{{ skill[2] }}</span>
+
+            <h2>{{ skill[1] }}</h2>
+
+            <p>{{ skill[3] }}</p>
+
+            <div class="skill-owner">
+                Shared by: <strong>{{ skill[0] }}</strong>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-skills">
+            <h2>No skills found</h2>
+            <p>Try another search or explore other skills.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

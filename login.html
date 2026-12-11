@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome Back!</h1>
+        <p>Login to your SkillSwap account.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p style="color: #2563eb; margin: 15px 0;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account? <a href="/register">Join Now</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="auth-container">
+    <div class="auth-card">
+        <p class="eyebrow">GIVE KNOWLEDGE. GAIN KNOWLEDGE.</p>
+        <h1>Share Your Skill</h1>
+        <p>Tell other students what you can teach.</p>
+
+        <form method="POST">
+            <label>Skill Name</label>
+            <input type="text" name="skill_name"
+                   placeholder="Example: Python Programming" required>
+
+            <label>Skill Type</label>
+            <select name="skill_type" required>
+                <option value="">Choose skill type</option>
+                <option value="Teaching">I can Teach</option>
+                <option value="Learning">I want to Learn</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" rows="4"
+                      placeholder="Describe your skill..." required></textarea>
+
+            <button type="submit">Publish Skill</button>
+        </form>
+
+        <p class="auth-footer">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

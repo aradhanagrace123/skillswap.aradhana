@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">✦ THE STUDENT SKILL EXCHANGE PLATFORM</p>
+
+        <h1>
+            Your Skills.<br>
+            Your Community.<br>
+            <span>Your Growth.</span>
+        </h1>
+
+        <p class="hero-description">
+            Everyone has something to teach and something to learn.
+            Discover your potential, share your knowledge and grow
+            together with fellow students.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/register" class="primary-btn">Get Started →</a>
+            <a href="/explore" class="secondary-btn">Explore Skills</a>
+        </div>
+
+        <div class="hero-extra">
+            <span>✦ Learn something new</span>
+            <span>✦ Share what you know</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-circle">
+            <span class="hero-star">✦</span>
+            <h2>Skill<span>Swap</span></h2>
+            <p>Connect · Learn · Share</p>
+            <div class="hero-tags">
+                <span>LEARN</span>
+                <span>TEACH</span>
+                <span>GROW</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-options">
+    <div class="section-heading">
+        <p>START YOUR JOURNEY</p>
+        <h2>What would you like to do?</h2>
+        <span>Choose your path and explore new possibilities.</span>
+    </div>
+
+    <div class="options-grid">
+
+        <div class="option-card learn-card">
+            <div class="option-icon">✧</div>
+            <h2>Learn a Skill</h2>
+            <p>
+                Discover skills shared by students and find
+                something new to learn.
+            </p>
+            <a href="/learn">Explore Learning →</a>
+        </div>
+
+        <div class="option-card teach-card">
+            <div class="option-icon">✦</div>
+            <h2>Teach a Skill</h2>
+            <p>
+                Share your knowledge, help other students
+                and showcase your talents.
+            </p>
+            <a href="/teach">Explore Teaching →</a>
+        </div>
+
+        <div class="option-card explore-card">
+            <div class="option-icon">⌕</div>
+            <h2>Explore Skills</h2>
+            <p>
+                Browse all available skills and discover
+                opportunities in the community.
+            </p>
+            <a href="/explore">Discover Skills →</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="home-bottom">
+    <p>SMALL SKILLS. BIG POSSIBILITIES.</p>
+    <h2>Learn from someone.<br><span>Become someone else's inspiration.</span></h2>
+    <a href="/register">Join SkillSwap →</a>
+</section>
+
+{% endblock %}

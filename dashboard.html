@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="dashboard">
+    <div class="dashboard-heading">
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1>Welcome, {{ session.get('student_name', 'Student') }}!</h1>
+        <p>Every skill you share creates a new opportunity.</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="feature-card">
+            <h2>Discover Skills</h2>
+            <p>Find students who can teach you something new.</p>
+            <a href="/explore" class="action-link">Explore Skills →</a>
+        </div>
+
+        <div class="feature-card">
+            <h2>Share Your Skills</h2>
+            <p>Teach what you know and help another student grow.</p>
+            <a href="/add-skill" class="action-link">Add a Skill →</a>
+        </div>
+    </div>
+
+    <div class="my-skills">
+        <h2>Your Shared Skills</h2>
+        {% if skills %}
+            {% for skill in skills %}
+                <div class="skill-item">
+                    <h3>{{ skill[0] }}</h3>
+                    <p>{{ skill[1] }} · {{ skill[2] or 'No description added' }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't added any skills yet.</p>
+            <a href="/add-skill" class="action-link">Add your first skill →</a>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
