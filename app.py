@@ -11,21 +11,9 @@ app.secret_key = os.getenv("SECRET_KEY", "local-development-key-change-this")
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-DB_CONFIG = {
-    "host": os.getenv("DB_HOST", "localhost"),
-    "database": os.getenv("DB_NAME", "skillswap"),
-    "user": os.getenv("DB_USER", "postgres"),
-    "password": os.getenv("DB_PASSWORD", ""),
-    "port": int(os.getenv("DB_PORT", "5432"))
-}
-
-
 def get_db():
-    # Hosted PostgreSQL providers supply DATABASE_URL.
-    if DATABASE_URL:
-        return psycopg2.connect(DATABASE_URL, sslmode="require")
-    # Local development uses the individual DB_* variables.
-    return psycopg2.connect(**DB_CONFIG)
+    database_url = os.getenv("DATABASE_URL")
+    return psycopg2.connect(database_url, sslmode="require")
 
 
 app.config.update(
